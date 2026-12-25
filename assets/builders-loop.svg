@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 190" role="img" aria-labelledby="title desc"><title id="title">The builder's loop</title><desc id="desc">A real problem leads to a narrow prototype, reproducible tests, and a reviewed release. Failed evidence loops back into the prototype.</desc>
+<rect x="1" y="1" width="1038" height="188" rx="18" fill="#142732" stroke="#51727D" stroke-width="2"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"><text x="26" y="34" font-size="17" font-weight="650" fill="#F7F0DE">THE BUILDER'S LOOP</text>
+<g font-size="19" font-weight="600" fill="#F6F4ED">
+<rect x="26" y="55" width="216" height="66" rx="10" fill="#223B47" stroke="#688994"/><text x="44" y="83">01 · Real problem</text><text x="44" y="104" fill="#B7D7D2" font-size="14" font-weight="400">Find the friction</text>
+<rect x="284" y="55" width="216" height="66" rx="10" fill="#223B47" stroke="#688994"/><text x="302" y="83">02 · Small prototype</text><text x="302" y="104" fill="#B7D7D2" font-size="14" font-weight="400">Make one thing work</text>
+<rect x="542" y="55" width="216" height="66" rx="10" fill="#223B47" stroke="#688994"/><text x="560" y="83">03 · Evidence</text><text x="560" y="104" fill="#B7D7D2" font-size="14" font-weight="400">Break it with tests</text>
+<rect x="800" y="55" width="214" height="66" rx="10" fill="#284B44" stroke="#A1CDB2"/><text x="818" y="83">04 · Release</text><text x="818" y="104" fill="#D5E8CF" font-size="14" font-weight="400">Ship with limits</text></g>
+<g stroke="#F4B86A" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M248 88h27l-7-6m7 6-7 6M506 88h27l-7-6m7 6-7 6M764 88h27l-7-6m7 6-7 6"/><path d="M664 126v20H393v-20l-6 7m6-7 6 7" stroke-dasharray="5 5"/></g>
+<text x="511" y="168" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#F4B86A" text-anchor="middle">IF A TEST FAILS, FIX THE THING — NOT THE STORY.</text></g></svg>
