@@ -4,7 +4,7 @@
 
 I love turning ideas into small, useful experiments, especially around AI agents and the tools that make them easier to build, test and trust. I’m happiest when I’m learning something new, trying it out, and sharing what works (and what breaks).
 
-[LinkedIn](https://www.linkedin.com/in/patankarninad) · [Email](mailto:patankar.ninad@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/patankarninad) · [X (@chaosandchaii)](https://x.com/chaosandchaii) · [Email](mailto:patankar.ninad@gmail.com)
 
 ## What I’m exploring
 
