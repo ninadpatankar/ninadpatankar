@@ -1,4 +1,4 @@
-![Illustrated portrait of Ninad Patankar at his AI builder workbench, with a cup of chai](assets/chaos-and-chai-portrait.webp)
+![AI-assisted illustrated portrait of Ninad Patankar in his workshop: A little chaos. A lot of chai.](assets/chaos-and-chai-portrait.webp)
 
 <div align="center">
 
@@ -6,107 +6,194 @@
 
 </div>
 
-## Hey, I'm Ninad.
+# Hey, I'm Ninad. ☕
 
-I have a habit of turning questions into little experiments. How does an AI agent know what it can do? What happens when two agents disagree? How do we tell whether something actually worked, rather than taking a convincing answer at face value?
+I'm an AI enthusiast, a curious builder and a lifelong learner. I have a bad habit of asking one more question when something already seems to work. How does an agent know what it can do? What happens when two systems disagree? And how do we know an answer is actually correct rather than merely convincing?
 
-I have spent nearly two decades around software, data systems and developer platforms. That experience made me particularly curious about the stuff beneath the interface: APIs, permissions, failure modes and the engineering that makes a product dependable. These days, I'm an AI enthusiast exploring those questions by building in public.
+Nearly two decades around software, data systems and developer platforms have taught me to enjoy the things beneath the interface: APIs, boundaries, failure modes, and that satisfying moment when a complicated system becomes understandable. These days, I turn those questions into original, small experiments with AI-assisted engineering.
 
-I'm also a lifelong learner, a detective-fiction fan, and a lover of chai and ridiculous cheese names. You'll probably notice that last bit in the project names. 🧀
+My other ingredients are detective stories, chai, and a frankly ridiculous enthusiasm for cheese names. If you've spotted the pattern in my repositories, now you know. 🧀
+
+## Who am I? A little chaos, a lot of chai.
+
+[![Watch Ninad's 71-second visual introduction: personal story and five real synthetic project demonstrations](assets/intro-poster.jpg)](assets/intro.mp4)
+
+[▶ Open or download the introduction](assets/intro.mp4) · Silent, text-led, 71.5 seconds · [Read the story](#from-systems-to-agents)
+
+This is an AI-assisted visual introduction, not footage of me speaking. It includes a real portrait, original illustration and selected results from local synthetic demonstrations.
+
+<details>
+<summary>Read the complete video text alternative</summary>
+
+A little chaos. A lot of chai. Meet Ninad Patankar: curious human, AI builder, lifelong learner. Good mysteries, good chai, how things work, and cheese as a debugging companion. Different chapters, same curiosity: software foundations (2006–2010), cloud and data platforms (2010–2020), developer ecosystems (2020 onward). The workshop is always evolving: he explores MCP, A2A, Rust and repeatable evals. Five human-directed, AI-assisted prototypes are shown with synthetic evidence: CurdLatch completes two tasks and denies an unapproved send; WheyWitness blocks on a required assertion; CheddarSeal flags three errors and three warnings; Wire Preflight holds a purpose mismatch instead of guessing; CurdCompare ranks two comparable fictional quotes and holds one incomplete offer. See the five project cards and their repositories for enlarged readable output, exact commands and full evidence. Questions become experiments: ask, build, test, learn. Not every idea needs to become a product. Still learning, still building; let's build something interesting.
+
+</details>
+
+## Open workbench
+
+Each experiment began with a practical frustration. None is a claim of production-scale adoption; each is code you can inspect, run and deliberately break.
+
+| If you've ever wondered… | Explore | What the local fixture shows |
+| :--- | :--- | :--- |
+| Who can authorize an agent to act? | [CurdLatch](https://github.com/ninadpatankar/curdlatch) | Two tasks completed; an unapproved send denied. |
+| Can a green dashboard hide a broken contract? | [WheyWitness](https://github.com/ninadpatankar/wheywitness) | One mandatory assertion fails; the gate blocks. |
+| What is a skill asking me to trust? | [CheddarSeal](https://github.com/ninadpatankar/cheddarseal) | Three errors and three warnings from a risky sample. |
+| What if instructions don't agree? | [Wire Preflight](https://github.com/ninadpatankar/wire-preflight) | A hypothetical payment-purpose mismatch holds. |
+| Does cheaper actually mean better value? | [CurdCompare](https://github.com/ninadpatankar/curdcompare) | Two comparable fictional offers ranked; one held. |
+
+### 01. CurdLatch — Who gets to act?
+
+Imagine asking one AI assistant to research a topic, another to write a response, and a third to send it. Who can authorize that send? What information may the next agent inherit? If the draft changes, should the old approval still count?
+
+**How I think.** A smarter orchestrator alone doesn't solve the authority problem. The right to perform a task should be as explicit as the task itself. Permission to do one thing should not automatically grant permission to do everything downstream.
+
+**My experiment.** CurdLatch is a local broker that checks named capabilities, declared data boundaries, exact actions and task approvals. It records task relationships and metadata in a hash-chained SQLite ledger, then gives you a reason for each allow or deny result. The sample workflow deliberately denies a simulated send while earlier tasks complete.
+
+[![CurdLatch synthetic fixture: task-1 and task-2 completed; task-3 denied, exact approval required](assets/proof/curdlatch.svg)](https://github.com/ninadpatankar/curdlatch#60-second-demo)
+
+**Observed result:** Two tasks completed; the third was denied because exact approval was missing. Expected exit: 2.
+
+After following the linked repository setup instructions, use a fresh disposable demo database, then run:
+
+```bash
+python -m curdlatch run --policy examples/policy.json --plan examples/plan.json --db demo.db
+```
+
+[Source](https://github.com/ninadpatankar/curdlatch) · [Runnable demo](https://github.com/ninadpatankar/curdlatch#60-second-demo) · [Architecture](https://github.com/ninadpatankar/curdlatch#architecture) · [Checked revision](https://github.com/ninadpatankar/curdlatch/commit/2e6ef5a77b5c7bfe46f578751a54d1de7e797d0f) · [CI](https://github.com/ninadpatankar/curdlatch/actions/runs/51676853148)
+
+*Local simulation only, not a live integration or production security boundary.*
+
+### 02. WheyWitness — Can we trust the green light?
+
+A tool returned HTTP 200. The agent says it succeeded. The dashboard looks green. But an expected field disappeared, a type changed, or an error was hiding in the response. Yesterday's successful demo cannot prove today's contract holds.
+
+**How I think.** Quality should be a set of explicit and reproducible statements, not a reassuring percentage. A mandatory requirement should not disappear into an average.
+
+**My experiment.** WheyWitness evaluates assertions against recorded synthetic HTTP or MCP fixtures, produces a deterministic gate decision and minimizes raw response data. If a required assertion fails, the release-check example blocks even when the overall passing threshold would otherwise allow it. No model is needed to decide whether the fixture satisfies the assertion.
+
+[![WheyWitness synthetic check: breaking-contract failed, one required failure, decision BLOCK](assets/proof/wheywitness.svg)](https://github.com/ninadpatankar/wheywitness#example-suite)
+
+**Observed result:** One required check failed; the release gate returned BLOCK. Expected exit: 1.
+
+After following the linked repository setup instructions, run:
+
+```bash
+python -m wheywitness examples/block.json
+```
+
+[Source](https://github.com/ninadpatankar/wheywitness) · [Example suite](https://github.com/ninadpatankar/wheywitness#example-suite) · [Checked revision](https://github.com/ninadpatankar/wheywitness/commit/6934656035c55e3fc7c3b11521afeca073167b56) · [CI](https://github.com/ninadpatankar/wheywitness/actions/runs/51677752421)
+
+*Recorded fixtures, not live endpoint health or model safety.*
+
+### 03. CheddarSeal — Read the label before installing
+
+Skills and plugins are becoming another layer of the agent ecosystem. An exciting new package can also declare broad permissions, reference missing files or contain surprising instructions. Installation is a bad moment to discover that its expectations do not match yours.
+
+**How I think.** A declared permission and an effective runtime capability are different things. A static checker should show that distinction, not conceal uncertainty behind a magic safety score.
+
+**My experiment.** CheddarSeal inspects a local skill directory without executing its code. It checks frontmatter, local links, declared tools and permissions, and a narrow set of instruction patterns against an explicit policy. A digest ties the report to the scanned content. The risky sample deliberately violates the local-only allowlist.
+
+[![CheddarSeal synthetic skill: tools and permissions outside allowlist, traversal path; three errors and three warnings](assets/proof/cheddarseal.svg)](https://github.com/ninadpatankar/cheddarseal#checks)
+
+**Observed result:** Three errors and three warnings, including tools and permissions outside the configured allowlist and an absolute/traversal path. Expected exit: 1.
+
+After following the linked repository setup instructions, run:
+
+```bash
+python -m cheddarseal examples/risky --policy examples/local-only.toml --strict
+```
+
+[Source](https://github.com/ninadpatankar/cheddarseal) · [Checks and examples](https://github.com/ninadpatankar/cheddarseal#checks) · [Checked revision](https://github.com/ninadpatankar/cheddarseal/commit/b86ee2b6d14af97244912f6ab7da6d6345077104) · [CI](https://github.com/ninadpatankar/cheddarseal/actions/runs/51693336720)
+
+*Static analysis only; not a sandbox or proof that a skill is safe.*
+
+### 04. Wire Preflight — Make the unknowns visible
+
+Instructions for an international transfer can disagree: payment-purpose choices, supporting documents, exchange rates or fees. Selecting the closest option or guessing the missing value may make the form look complete without resolving the underlying uncertainty.
+
+**How I think.** The answer isn't an agent confidently making a high-stakes decision. It's a preflight check that tells the human which questions still need answers.
+
+**My experiment.** Wire Preflight holds incomplete or conflicting synthetic instructions, compares declared purpose codes and models example fees using decimal arithmetic. It distinguishes confirmations supplied by a human from facts that the program can calculate. An intentionally mismatched example produces HOLD rather than guessing.
+
+[![Wire Preflight fictional data: HOLD; receiver-expected code not among supplied sender options](assets/proof/wire-preflight.svg)](https://github.com/ninadpatankar/wire-preflight#quick-start)
+
+**Observed result:** Synthetic purpose-code mismatch returned HOLD. Expected exit: 1.
+
+After following the linked repository setup instructions, run:
+
+```bash
+python -m wirepreflight examples/blocked.json
+```
+
+[Source](https://github.com/ninadpatankar/wire-preflight) · [Fictional examples](https://github.com/ninadpatankar/wire-preflight#quick-start) · [Validation notes](https://github.com/ninadpatankar/wire-preflight/blob/main/docs/LOCAL-VALIDATION.md) · [Checked revision](https://github.com/ninadpatankar/wire-preflight/commit/9240e32c37e0f26a08d3dd354eccc7df4adfe321)
+
+*Offline illustration only. No live banking, credentials, money movement or current classification guarantee; not financial advice.*
+
+### 05. CurdCompare — Compare the whole experience
+
+Suppose you're comparing two travel packages. The cheaper one leaves taxes, transfers or accessibility unanswered. Another is more expensive but tells you exactly what is included. Sorting a spreadsheet by headline price may rank the incomplete option first.
+
+**How I think.** Completeness and non-negotiable requirements come before scoring. Cheap should never compensate for an essential safety or accessibility requirement that remains unknown.
+
+**My experiment.** CurdCompare distinguishes firm, included, estimated and unknown line items; enforces explicitly declared mandatory categories and requirements; normalizes prices using supplied exchange rates; and ranks only comparable offers using transparent weights. In the fictional fixture, two complete offers receive scores, while the initially cheapest incomplete option remains unranked.
+
+[![CurdCompare synthetic fixture: two comparable options, Example Meadow and Example Horizon; one held, Example Pebble](assets/proof/curdcompare.svg)](https://github.com/ninadpatankar/curdcompare#synthetic-example)
+
+**Observed result:** Two fictional offers scored 95.31 and 85.25; one incomplete offer remained unranked. Expected exit: 0.
+
+After following the linked repository setup instructions, run:
+
+```bash
+python -m curdcompare examples/synthetic.json
+```
+
+[Source](https://github.com/ninadpatankar/curdcompare) · [Synthetic example](https://github.com/ninadpatankar/curdcompare#synthetic-example) · [Ranking](https://github.com/ninadpatankar/curdcompare#ranking) · [Checked revision](https://github.com/ninadpatankar/curdcompare/commit/e139cbe6a34027d0dadb39c8d3e0136a8be31ea3) · [CI](https://github.com/ninadpatankar/curdcompare/actions/runs/51708831717)
+
+*No real supplier verification, bookings or external data collection. Local report exit 0 is expected even when an individual quote is held.*
+
+> **About the proof cards:** These are original visual excerpts reformatted from actual CLI executions at the linked source revisions, using public fictional fixtures. They are not screenshots of deployed products or customer outcomes. The examples and full reproducible instructions live in the repositories. A nonzero exit on the first four examples is intentional; CurdCompare produces a report with exit 0.
 
 ## From systems to agents
 
-| Chapter | The thread that connects it |
-| --- | --- |
-| **2006–2010 · Foundations** | Learning how real software behaves outside a classroom, from building applications to working with engineering teams. |
-| **2010–2020 · Data and platforms** | Large-scale cloud and data platforms, integrations, and the problems that emerge when systems have to work together reliably. |
-| **2020–now · Developer ecosystems** | APIs, developer experience, governance automation and making complex workflows easier to trust. |
-| **Now · Building in public** | Turning what I've learned into original, small AI and developer-tool experiments. |
+<img width="140" src="assets/ninad.webp" alt="Real portrait of Ninad Patankar">
 
-The through-line? I enjoy making hard systems a little more understandable and useful, and I am still learning something new every week.
+| Chapter | What it taught me |
+| :--- | :--- |
+| 2006–2010 | Software foundations, applications and how real systems behave outside the classroom. |
+| 2010–2020 | Cloud and data platforms, integrations, and reliable coordination across complex systems. |
+| 2020 onward | Developer ecosystems, APIs and trustworthy governance automation. |
+| Now | Original AI tools, protocols and evidence-first agent design. |
 
-## Five problems I couldn't stop thinking about
+The common thread is finding a way to make a hard system a little more understandable. I'm still learning, still tinkering and still grateful when an experiment proves me wrong.
 
-The first five experiments in my open workbench came out of everyday frustrations with how software and AI make decisions. Each has running code, synthetic examples and reproducible tests. Think of them as ideas I wanted to make tangible, not products I claim to have solved at scale.
+## Chai Lab — field notes
 
-### 01. [CurdLatch](https://github.com/ninadpatankar/curdlatch) — An agent for other agents
+These are a few dated readbacks of work, not a live activity counter. The linked commits are the actual source revisions checked with local example commands; the attached repositories contain the development history and tests.
 
-**The problem.** Imagine asking one AI assistant to research a subject, another to write a response, and a third to send it. They might be excellent individually, but who can authorize that final send? How can the second agent know which information it is allowed to inherit? If an approval applied to an earlier draft, does it still apply after the draft changes?
+- **24–25 Dec 2026 —** [CurdLatch](https://github.com/ninadpatankar/curdlatch/commit/2e6ef5a77b5c7bfe46f578751a54d1de7e797d0f): replayed explicit task authorization and denied the unapproved simulated send.
+- **24–25 Dec 2026 —** [WheyWitness](https://github.com/ninadpatankar/wheywitness/commit/6934656035c55e3fc7c3b11521afeca073167b56): reviewed the required-contract-failure path and gate output.
+- **24–25 Dec 2026 —** [CurdCompare](https://github.com/ninadpatankar/curdcompare/commit/e139cbe6a34027d0dadb39c8d3e0136a8be31ea3): checked the difference between comparable and held quotations with explicit evidence.
 
-I don't think the answer is simply a smarter orchestrator. I think authority needs to be represented as explicitly as the task itself. Giving an agent the ability to perform one action shouldn't automatically give it permission to perform everything downstream.
-
-**My approach.** CurdLatch is my small experiment with that idea. The local broker checks an agent's named capabilities, the declared data boundary, the exact action and the exact task approval before handing anything to a simulated adapter. It tracks the relationship between tasks and records metadata in a hash-chained SQLite ledger. The useful part is that you can examine why a task was allowed or refused.
-
-The demo deliberately simulates a workflow where research and drafting complete but an unapproved send is denied. I want a system to be predictable in that failure case, not only impressive when everything succeeds.
-
-**Try it:** [Runnable example](https://github.com/ninadpatankar/curdlatch#60-second-demo) · [Architecture](https://github.com/ninadpatankar/curdlatch#architecture) · [Verified CI](https://github.com/ninadpatankar/curdlatch/actions/runs/51676853148). Local simulation, not a live integration or production security boundary.
-
-### 02. [WheyWitness](https://github.com/ninadpatankar/wheywitness) — A release decision you can actually inspect
-
-**The problem.** A tool returns HTTP 200, an agent reports that its task succeeded, and a dashboard looks green. But the response may be missing a required field, have an unexpected type, or contain an error hidden inside the body. Now imagine the interface changes right before a release. A good demo yesterday doesn't prove today's contract is intact.
-
-I like the idea of treating quality as a collection of explicit, reproducible statements rather than a single percentage. If one required condition is broken, a high overall pass rate should not be enough to get a release through.
-
-**My approach.** WheyWitness takes a suite of synthetic HTTP or MCP response fixtures, evaluates precise assertions against them, and produces an exit code and an inspectable report. The checks are deterministic and the report minimizes raw response data. For example, an otherwise successful suite still blocks when one mandatory assertion fails; it doesn't ask a model whether the result looks good.
-
-It's a small starting point for the kind of release evidence I enjoy working on. Ideally, it becomes easy to explain a failed gate to another engineer and reproduce it without an expensive external service.
-
-**Try it:** [Example suite](https://github.com/ninadpatankar/wheywitness#example-suite) · [Reviewed CI](https://github.com/ninadpatankar/wheywitness/actions/runs/51677752421). Tests recorded fixtures; it does not prove a live endpoint or model is safe.
-
-### 03. [CheddarSeal](https://github.com/ninadpatankar/cheddarseal) — Read the label before installing an agent skill
-
-**The problem.** The agent ecosystem is becoming a world of skills, plugins and toolkits. A useful-looking skill may also ask for broader permissions, refer to a missing file, or contain instructions that make little sense for the task. It's hard to inspect every package manually before an experiment, and installation shouldn't be the first time you discover that something is wrong.
-
-To me, the interesting distinction is between *what a skill declares* and *what it can actually do*. I don't want a tool to confuse the two or offer a false security guarantee.
-
-**My approach.** CheddarSeal inspects a skill directory locally without running its code. It checks frontmatter, declared tools and permissions, local links, and a narrow set of suspicious instruction patterns. A policy can flag declarations outside the explicit allowlist. A versioned digest ties the evidence to the exact input that was scanned.
-
-The clean and intentionally problematic examples make that distinction visible. If the analyzer reports nothing, that means it found nothing under those checks, not that the skill is safe. I would rather make the limitations explicit than rely on a magical risk score.
-
-**Try it:** [Rules and examples](https://github.com/ninadpatankar/cheddarseal#checks) · [Reviewed CI](https://github.com/ninadpatankar/cheddarseal/actions/runs/51693336720). Static checks only, not a sandbox or runtime policy enforcer.
-
-### 04. [Wire Preflight](https://github.com/ninadpatankar/wire-preflight) — Turn a confusing financial workflow into explicit questions
-
-**The problem.** Sending money internationally can mean reconciling two different banks' instructions, selecting a payment purpose, checking supporting documents, and calculating the difference between the amount you send and the amount someone receives. If the expected code is missing or fees are unclear, picking the closest option or guessing the amount creates unnecessary risk.
-
-I like systems that make unknowns obvious. This kind of workflow needs a preflight checklist that helps a human ask a better question, rather than an agent that confidently makes the decision.
-
-**My approach.** Wire Preflight is a deliberately narrow offline illustration. It compares the receiving institution's stated purpose with the sender's available choices, holds inconsistent or incomplete cases, and models synthetic exchange-rate and fee scenarios using precise decimal arithmetic. It separates operator confirmations from what the program can actually verify.
-
-The point is not to automate a real wire. It is to reduce ambiguity before a human speaks to a bank. That's an important design decision: no bank credentials, live account access, transfers, or current classification guarantees are involved.
-
-**Try it:** [Fictional examples](https://github.com/ninadpatankar/wire-preflight#quick-start) · [Validation notes](https://github.com/ninadpatankar/wire-preflight/blob/main/docs/LOCAL-VALIDATION.md). Illustrative planning only, not banking or investment advice.
-
-### 05. [CurdCompare](https://github.com/ninadpatankar/curdcompare) — Compare the whole experience, not just the headline price
-
-**The problem.** Think of comparing two travel packages. One is cheaper, but leaves taxes, transfers or accessibility unanswered. Another costs more, but tells you precisely what's included. A spreadsheet of headline prices makes the first one look like the winner, even though you're not comparing the same thing.
-
-My instinct is to separate completeness and non-negotiable requirements from scoring. An attractive price should not compensate for something essential that is missing, unsafe or simply unknown.
-
-**My approach.** CurdCompare treats these decisions as structured evidence. It distinguishes firm, included, estimated and unknown line items; checks whether all mandatory categories and requirements are satisfied; normalizes currency using supplied rates; and ranks only comparable offers. It shows the reason behind each hold, including the evidence and any missing costs.
-
-The synthetic demo lets you see a low-priced but incomplete offer fall out of the ranking, while the complete offers are compared using transparent weights. It's an experiment in making decision support more honest, not a claim that the software independently verifies a vendor.
-
-**Try it:** [Walk through a fictional example](https://github.com/ninadpatankar/curdcompare#synthetic-example) · [Reviewed CI](https://github.com/ninadpatankar/curdcompare/actions/runs/51708831717). No scraping, external supplier contact or actual bookings.
-
-## What I'm exploring next
-
-- **Agent infrastructure in Rust:** permission-aware coordination, deterministic state transitions and portable command-line tools.
-- **MCP and A2A:** understand the protocol boundaries, build small integrations, then deliberately break them to learn what fails.
-- **Agent evaluation:** measure whether a workflow succeeded, respect the limits of evidence, and keep tests reproducible.
-
-These are directions I'm exploring, not claims of production products or public deployments.
+What I'm exploring next: systems-level tools in Rust, MCP and A2A protocol boundaries, agent evaluation, and small repeatable engineering experiments. These are research directions, not released production products.
 
 ## How I like to build
 
-![The builder's loop: problem, prototype, evidence, release; failed tests loop back](assets/builders-loop.svg)
+![The builder's loop: identify a problem, prototype, collect evidence, release if qualified; failed checks loop back](assets/builders-loop.svg)
 
-I want the work to be useful, not just impressive on a demo. I benchmark alternatives, choose a small scope, build with AI, review the resulting code and evidence, and publish only what has earned it. The public projects start with Python and deliberately small dependencies; Rust is an active area of exploration for systems-level tools. You'll find the actual code, PRs, examples, and limitations in each repository.
+**The loop, in plain text:**
+
+1. Find a real problem and define what success means.
+2. Prototype the smallest useful version.
+3. Collect repeatable evidence and independent checks.
+4. Share only what qualifies; if a check fails, learn and revise.
+
+My favorite question isn't *Can we build it?* It's *How would we know if we built it right?* I benchmark alternatives, pick a small honest scope, build with AI, check the resulting code and evidence, and share what survived. A failed test can be more interesting than a slick demo. I want these experiments to be useful and inspectable, not merely impressive.
 
 ## Let's compare notes
 
-If you're wrestling with agent interoperability, evaluation, protocols, security boundaries or just a really fun developer-tool idea, I'd love to hear what you're building. I like conversations that start with **“what if?”** and end in something we can actually try.
+If you're thinking about AI agents, protocols, developer tools, trustworthy automation, or a wildly impractical experiment that might just work, I'd love to hear about it.
 
-[LinkedIn](https://www.linkedin.com/in/patankarninad) · [X](https://x.com/chaosandchaii) · [Email](mailto:patankar.ninad@gmail.com)
+[GitHub](https://github.com/ninadpatankar) · [LinkedIn](https://www.linkedin.com/in/patankarninad) · [X](https://x.com/chaosandchaii) · [Email](mailto:patankar.ninad@gmail.com)
 
-<sub>Built with curiosity, AI assistance, and chai. Always a work in progress.</sub>
+<sub>Built with curiosity, AI assistance and chai. Always a work in progress.</sub>
+

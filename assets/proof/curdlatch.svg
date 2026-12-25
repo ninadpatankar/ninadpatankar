@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" aria-labelledby="title desc"><title id="title">CURDLATCH — synthetic CLI demo</title><desc id="desc">Make delegated actions accountable. exact_approval_required; exit 2</desc>
+<rect x="0" y="0" width="680" height="380" rx="18" fill="#0a2427" stroke="#38565a"/>
+<rect x="20" y="20" width="7" height="33" rx="3" fill="#e8b56e"/>
+<text x="40" y="47" font-size="30" font-weight="700" fill="#f4ead7" font-family="sans-serif">CURDLATCH</text>
+<text x="40" y="73" font-size="17" font-weight="400" fill="#c0d9d5" font-family="sans-serif">Make delegated actions accountable.</text>
+<text x="481" y="36" font-size="15" font-weight="700" fill="#e8b56e" font-family="sans-serif">SYNTHETIC DEMO</text>
+<text x="481" y="56" font-size="12" font-weight="400" fill="#c0d9d5" font-family="sans-serif">public source · local run</text>
+<rect x="20" y="91" width="640" height="99" rx="10" fill="#06191c" stroke="#365052"/>
+<text x="34" y="115" font-size="17" font-weight="700" fill="#e8b56e" font-family="monospace">$ </text>
+<text x="56" y="115" font-size="18" font-weight="400" fill="#f5ebda" font-family="monospace">python -m curdlatch run \</text>
+<text x="56" y="140" font-size="18" font-weight="400" fill="#f5ebda" font-family="monospace">--policy examples/policy.json \</text>
+<text x="56" y="165" font-size="18" font-weight="400" fill="#f5ebda" font-family="monospace">--plan examples/plan.json --db demo.db</text>
+<rect x="20" y="205" width="640" height="31" rx="5" fill="#18383a"/>
+<rect x="27" y="212" width="4" height="17" rx="2" fill="#98d8c2"/>
+<text x="40" y="227" font-size="19" font-weight="400" fill="#e7e5d9" font-family="monospace">task-1</text>
+<text x="320" y="227" font-size="18" font-weight="700" fill="#98d8c2" font-family="monospace">completed</text>
+<rect x="20" y="241" width="640" height="31" rx="5" fill="#18383a"/>
+<rect x="27" y="248" width="4" height="17" rx="2" fill="#98d8c2"/>
+<text x="40" y="263" font-size="19" font-weight="400" fill="#e7e5d9" font-family="monospace">task-2</text>
+<text x="320" y="263" font-size="18" font-weight="700" fill="#98d8c2" font-family="monospace">completed</text>
+<rect x="20" y="277" width="640" height="31" rx="5" fill="#18383a"/>
+<rect x="27" y="284" width="4" height="17" rx="2" fill="#ffd18c"/>
+<text x="40" y="299" font-size="19" font-weight="400" fill="#e7e5d9" font-family="monospace">task-3</text>
+<text x="320" y="299" font-size="18" font-weight="700" fill="#ffd18c" font-family="monospace">denied</text>
+<text x="23" y="333" font-size="17" font-weight="700" fill="#f5ebda" font-family="sans-serif">exact_approval_required</text>
+<text x="23" y="359" font-size="15" font-weight="400" fill="#bdd7d4" font-family="monospace">REF 2e6ef5a77b5c · exit 2 · selected output</text>
+</svg>
