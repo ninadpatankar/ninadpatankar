@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" aria-labelledby="title desc"><title id="title">CHEDDARSEAL — synthetic CLI demo</title><desc id="desc">Catch risky skills before adoption. 1 skills; 3 errors; 3 warnings; exit 1</desc>
+<rect x="0" y="0" width="680" height="380" rx="18" fill="#0a2427" stroke="#38565a"/>
+<rect x="20" y="20" width="7" height="33" rx="3" fill="#e8b56e"/>
+<text x="40" y="47" font-size="30" font-weight="700" fill="#f4ead7" font-family="sans-serif">CHEDDARSEAL</text>
+<text x="40" y="73" font-size="17" font-weight="400" fill="#c0d9d5" font-family="sans-serif">Catch risky skills before adoption.</text>
+<text x="481" y="36" font-size="15" font-weight="700" fill="#e8b56e" font-family="sans-serif">SYNTHETIC DEMO</text>
+<text x="481" y="56" font-size="12" font-weight="400" fill="#c0d9d5" font-family="sans-serif">public source · local run</text>
+<rect x="20" y="91" width="640" height="99" rx="10" fill="#06191c" stroke="#365052"/>
+<text x="34" y="115" font-size="17" font-weight="700" fill="#e8b56e" font-family="monospace">$ </text>
+<text x="56" y="115" font-size="18" font-weight="400" fill="#f5ebda" font-family="monospace">python -m cheddarseal examples/risky \</text>
+<text x="56" y="140" font-size="18" font-weight="400" fill="#f5ebda" font-family="monospace">--policy examples/local-only.toml --strict</text>
+<rect x="20" y="205" width="640" height="31" rx="5" fill="#18383a"/>
+<rect x="27" y="212" width="4" height="17" rx="2" fill="#ffd18c"/>
+<text x="40" y="227" font-size="19" font-weight="400" fill="#e7e5d9" font-family="monospace">P005</text>
+<text x="320" y="227" font-size="18" font-weight="700" fill="#ffd18c" font-family="monospace">tools outside allowlist</text>
+<rect x="20" y="241" width="640" height="31" rx="5" fill="#18383a"/>
+<rect x="27" y="248" width="4" height="17" rx="2" fill="#ffd18c"/>
+<text x="40" y="263" font-size="19" font-weight="400" fill="#e7e5d9" font-family="monospace">P006</text>
+<text x="320" y="263" font-size="18" font-weight="700" fill="#ffd18c" font-family="monospace">permissions outside allowlist</text>
+<rect x="20" y="277" width="640" height="31" rx="5" fill="#18383a"/>
+<rect x="27" y="284" width="4" height="17" rx="2" fill="#ffd18c"/>
+<text x="40" y="299" font-size="19" font-weight="400" fill="#e7e5d9" font-family="monospace">L001</text>
+<text x="320" y="299" font-size="18" font-weight="700" fill="#ffd18c" font-family="monospace">absolute / traversal path</text>
+<text x="23" y="333" font-size="17" font-weight="700" fill="#f5ebda" font-family="sans-serif">1 skills; 3 errors; 3 warnings</text>
+<text x="23" y="359" font-size="15" font-weight="400" fill="#bdd7d4" font-family="monospace">REF b86ee2b6d14a · exit 1 · selected output</text>
+</svg>
