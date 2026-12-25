@@ -1,4 +1,4 @@
-![Ninad Patankar — AI builder, curious tinkerer, lifelong learner](assets/chaos-and-chai.svg)
+![Illustrated portrait of Ninad Patankar at his AI builder workbench, with a cup of chai](assets/chaos-and-chai-portrait.webp)
 
 <div align="center">
 
@@ -25,49 +25,69 @@ I'm also a lifelong learner, a detective-fiction fan, and a lover of chai and ri
 
 The through-line? I enjoy making hard systems a little more understandable and useful, and I am still learning something new every week.
 
-## My open workbench
+## Five problems I couldn't stop thinking about
 
-Five small, original, AI-assisted and human-directed tools are public today. Each explores a problem I find interesting, has runnable synthetic examples and tests, and documents what it **doesn't** do.
+The first five experiments in my open workbench came out of everyday frustrations with how software and AI make decisions. Each has running code, synthetic examples and reproducible tests. Think of them as ideas I wanted to make tangible, not products I claim to have solved at scale.
 
-### [CurdLatch](https://github.com/ninadpatankar/curdlatch) · Permission-aware agent handoffs
+### 01. [CurdLatch](https://github.com/ninadpatankar/curdlatch) — An agent for other agents
 
-*What if an agent coordinates other agents, but cannot authorize itself?*
+**The problem.** Imagine asking one AI assistant to research a subject, another to write a response, and a third to send it. They might be excellent individually, but who can authorize that final send? How can the second agent know which information it is allowed to inherit? If an approval applied to an earlier draft, does it still apply after the draft changes?
 
-A local control-plane prototype that checks named agents, permitted actions, data boundaries and exact-task approvals before a simulated dispatch. It keeps a metadata-only SQLite audit trail with a hash chain. Try a plan where two tasks succeed and an unapproved send is denied.
+I don't think the answer is simply a smarter orchestrator. I think authority needs to be represented as explicitly as the task itself. Giving an agent the ability to perform one action shouldn't automatically give it permission to perform everything downstream.
 
-**Explore:** [architecture and quickstart](https://github.com/ninadpatankar/curdlatch#architecture) · [reviewed CI](https://github.com/ninadpatankar/curdlatch/actions/runs/51676853148)
+**My approach.** CurdLatch is my small experiment with that idea. The local broker checks an agent's named capabilities, the declared data boundary, the exact action and the exact task approval before handing anything to a simulated adapter. It tracks the relationship between tasks and records metadata in a hash-chained SQLite ledger. The useful part is that you can examine why a task was allowed or refused.
 
-### [WheyWitness](https://github.com/ninadpatankar/wheywitness) · Reproducible API and MCP evaluations
+The demo deliberately simulates a workflow where research and drafting complete but an unapproved send is denied. I want a system to be predictable in that failure case, not only impressive when everything succeeds.
 
-*How do I make a release decision based on evidence, rather than optimism?*
+**Try it:** [Runnable example](https://github.com/ninadpatankar/curdlatch#60-second-demo) · [Architecture](https://github.com/ninadpatankar/curdlatch#architecture) · [Verified CI](https://github.com/ninadpatankar/curdlatch/actions/runs/51676853148). Local simulation, not a live integration or production security boundary.
 
-Feed it synthetic HTTP or MCP response fixtures and explicit assertions. Required checks must pass even if the overall score looks good; failed checks produce a blocking exit code. The machine-readable report excludes raw fixture values, so it can be useful in a CI workflow.
+### 02. [WheyWitness](https://github.com/ninadpatankar/wheywitness) — A release decision you can actually inspect
 
-**Explore:** [example suite](https://github.com/ninadpatankar/wheywitness#example-suite) · [reviewed CI](https://github.com/ninadpatankar/wheywitness/actions/runs/51677752421)
+**The problem.** A tool returns HTTP 200, an agent reports that its task succeeded, and a dashboard looks green. But the response may be missing a required field, have an unexpected type, or contain an error hidden inside the body. Now imagine the interface changes right before a release. A good demo yesterday doesn't prove today's contract is intact.
 
-### [CheddarSeal](https://github.com/ninadpatankar/cheddarseal) · Inspect agent skills before installation
+I like the idea of treating quality as a collection of explicit, reproducible statements rather than a single percentage. If one required condition is broken, a high overall pass rate should not be enough to get a release through.
 
-*What am I actually giving an agent permission to do when I install a skill?*
+**My approach.** WheyWitness takes a suite of synthetic HTTP or MCP response fixtures, evaluates precise assertions against them, and produces an exit code and an inspectable report. The checks are deterministic and the report minimizes raw response data. For example, an otherwise successful suite still blocks when one mandatory assertion fails; it doesn't ask a model whether the result looks good.
 
-An offline static analyzer for skill manifests. It checks declared tool permissions, malformed files and suspicious instruction patterns without executing anything. A clean report is not a safety guarantee; it is an inspectable starting point.
+It's a small starting point for the kind of release evidence I enjoy working on. Ideally, it becomes easy to explain a failed gate to another engineer and reproduce it without an expensive external service.
 
-**Explore:** [checks and examples](https://github.com/ninadpatankar/cheddarseal#checks) · [reviewed CI](https://github.com/ninadpatankar/cheddarseal/actions/runs/51693336720)
+**Try it:** [Example suite](https://github.com/ninadpatankar/wheywitness#example-suite) · [Reviewed CI](https://github.com/ninadpatankar/wheywitness/actions/runs/51677752421). Tests recorded fixtures; it does not prove a live endpoint or model is safe.
 
-### [Wire Preflight](https://github.com/ninadpatankar/wire-preflight) · A safer way to reason through transfer assumptions
+### 03. [CheddarSeal](https://github.com/ninadpatankar/cheddarseal) — Read the label before installing an agent skill
 
-*Why should a missing payment-purpose option or a hidden fee be a guessing game?*
+**The problem.** The agent ecosystem is becoming a world of skills, plugins and toolkits. A useful-looking skill may also ask for broader permissions, refer to a missing file, or contain instructions that make little sense for the task. It's hard to inspect every package manually before an experiment, and installation shouldn't be the first time you discover that something is wrong.
 
-This small illustrative CLI models synthetic USD-to-INR rate and fee scenarios using decimal arithmetic, distinguishes expected purpose from supplied choices, and flags missing confirmations. It never connects to a bank, verifies an account or transfers money.
+To me, the interesting distinction is between *what a skill declares* and *what it can actually do*. I don't want a tool to confuse the two or offer a false security guarantee.
 
-**Explore:** [synthetic quickstart](https://github.com/ninadpatankar/wire-preflight#quick-start) · [validation notes](https://github.com/ninadpatankar/wire-preflight/blob/main/docs/LOCAL-VALIDATION.md)
+**My approach.** CheddarSeal inspects a skill directory locally without running its code. It checks frontmatter, declared tools and permissions, local links, and a narrow set of suspicious instruction patterns. A policy can flag declarations outside the explicit allowlist. A versioned digest ties the evidence to the exact input that was scanned.
 
-### [CurdCompare](https://github.com/ninadpatankar/curdcompare) · Compare quotes without losing the details
+The clean and intentionally problematic examples make that distinction visible. If the analyzer reports nothing, that means it found nothing under those checks, not that the skill is safe. I would rather make the limitations explicit than rely on a magical risk score.
 
-*The cheapest quote isn't necessarily the best quote if it quietly leaves things out.*
+**Try it:** [Rules and examples](https://github.com/ninadpatankar/cheddarseal#checks) · [Reviewed CI](https://github.com/ninadpatankar/cheddarseal/actions/runs/51693336720). Static checks only, not a sandbox or runtime policy enforcer.
 
-An offline quote-evaluation CLI that separates included, estimated and unknown charges; checks mandatory conditions; and ranks only complete, comparable quotes. It keeps the evidence and reason for every hold visible. It doesn't contact vendors or book anything.
+### 04. [Wire Preflight](https://github.com/ninadpatankar/wire-preflight) — Turn a confusing financial workflow into explicit questions
 
-**Explore:** [synthetic example](https://github.com/ninadpatankar/curdcompare#synthetic-example) · [reviewed CI](https://github.com/ninadpatankar/curdcompare/actions/runs/51708831717)
+**The problem.** Sending money internationally can mean reconciling two different banks' instructions, selecting a payment purpose, checking supporting documents, and calculating the difference between the amount you send and the amount someone receives. If the expected code is missing or fees are unclear, picking the closest option or guessing the amount creates unnecessary risk.
+
+I like systems that make unknowns obvious. This kind of workflow needs a preflight checklist that helps a human ask a better question, rather than an agent that confidently makes the decision.
+
+**My approach.** Wire Preflight is a deliberately narrow offline illustration. It compares the receiving institution's stated purpose with the sender's available choices, holds inconsistent or incomplete cases, and models synthetic exchange-rate and fee scenarios using precise decimal arithmetic. It separates operator confirmations from what the program can actually verify.
+
+The point is not to automate a real wire. It is to reduce ambiguity before a human speaks to a bank. That's an important design decision: no bank credentials, live account access, transfers, or current classification guarantees are involved.
+
+**Try it:** [Fictional examples](https://github.com/ninadpatankar/wire-preflight#quick-start) · [Validation notes](https://github.com/ninadpatankar/wire-preflight/blob/main/docs/LOCAL-VALIDATION.md). Illustrative planning only, not banking or investment advice.
+
+### 05. [CurdCompare](https://github.com/ninadpatankar/curdcompare) — Compare the whole experience, not just the headline price
+
+**The problem.** Think of comparing two travel packages. One is cheaper, but leaves taxes, transfers or accessibility unanswered. Another costs more, but tells you precisely what's included. A spreadsheet of headline prices makes the first one look like the winner, even though you're not comparing the same thing.
+
+My instinct is to separate completeness and non-negotiable requirements from scoring. An attractive price should not compensate for something essential that is missing, unsafe or simply unknown.
+
+**My approach.** CurdCompare treats these decisions as structured evidence. It distinguishes firm, included, estimated and unknown line items; checks whether all mandatory categories and requirements are satisfied; normalizes currency using supplied rates; and ranks only comparable offers. It shows the reason behind each hold, including the evidence and any missing costs.
+
+The synthetic demo lets you see a low-priced but incomplete offer fall out of the ranking, while the complete offers are compared using transparent weights. It's an experiment in making decision support more honest, not a claim that the software independently verifies a vendor.
+
+**Try it:** [Walk through a fictional example](https://github.com/ninadpatankar/curdcompare#synthetic-example) · [Reviewed CI](https://github.com/ninadpatankar/curdcompare/actions/runs/51708831717). No scraping, external supplier contact or actual bookings.
 
 ## What I'm exploring next
 
