@@ -1,3 +1,11 @@
+# Hey, I'm Ninad. ☕
+
+**I build small AI tools that make permissions, evidence and failure modes easier to inspect.**
+
+I'm an AI enthusiast, a curious builder and a lifelong learner. I have a bad habit of asking one more question when something already seems to work. How does an agent know what it can do? What happens when two systems disagree? And how do we know an answer is actually correct rather than merely convincing?
+
+**[Start with the projects](#open-workbench)** · [Watch the introduction](#intro-film) · [How I build](#how-i-like-to-build)
+
 ![AI-assisted illustrated portrait of Ninad Patankar in his workshop: A little chaos. A lot of chai.](assets/chaos-and-chai-portrait.webp)
 
 <div align="center">
@@ -6,13 +14,23 @@
 
 </div>
 
-# Hey, I'm Ninad. ☕
-
-I'm an AI enthusiast, a curious builder and a lifelong learner. I have a bad habit of asking one more question when something already seems to work. How does an agent know what it can do? What happens when two systems disagree? And how do we know an answer is actually correct rather than merely convincing?
-
 Nearly two decades around software, data systems and developer platforms have taught me to enjoy the things beneath the interface: APIs, boundaries, failure modes, and that satisfying moment when a complicated system becomes understandable. These days, I turn those questions into original, small experiments with AI-assisted engineering.
 
 My other ingredients are detective stories, chai, and a frankly ridiculous enthusiasm for cheese names. If you've spotted the pattern in my repositories, now you know. 🧀
+
+## Open workbench
+
+Five original, human-directed, AI-assisted local prototypes. Each has an inspectable synthetic fixture and an explicit limit. No live integrations or production adoption claimed.
+
+- [CurdLatch](https://github.com/ninadpatankar/curdlatch) — agent handoff rules; rejects an unapproved simulated send.
+- [WheyWitness](https://github.com/ninadpatankar/wheywitness) — deterministic API/MCP fixture gate; a required check blocks release.
+- [CheddarSeal](https://github.com/ninadpatankar/cheddarseal) — local skill manifest inspector; flags declared permissions outside its policy.
+- [Wire Preflight](https://github.com/ninadpatankar/wire-preflight) — hypothetical conflicting payment instructions; HOLD instead of guessing.
+- [CurdCompare](https://github.com/ninadpatankar/curdcompare) — fictional quote comparison; holds incomplete offers.
+
+[See the evidence and commands below](#project-case-studies).
+
+<a name="intro-film"></a>
 
 ## Who am I? A little chaos, a lot of chai.
 
@@ -29,17 +47,7 @@ A little chaos. A lot of chai. Meet Ninad Patankar: curious human, AI builder, l
 
 </details>
 
-## Open workbench
-
-Each experiment began with a practical frustration. None is a claim of production-scale adoption; each is code you can inspect, run and deliberately break.
-
-| If you've ever wondered… | Explore | What the local fixture shows |
-| :--- | :--- | :--- |
-| Who can authorize an agent to act? | [CurdLatch](https://github.com/ninadpatankar/curdlatch) | Two tasks completed; an unapproved send denied. |
-| Can a green dashboard hide a broken contract? | [WheyWitness](https://github.com/ninadpatankar/wheywitness) | One mandatory assertion fails; the gate blocks. |
-| What is a skill asking me to trust? | [CheddarSeal](https://github.com/ninadpatankar/cheddarseal) | Three errors and three warnings from a risky sample. |
-| What if instructions don't agree? | [Wire Preflight](https://github.com/ninadpatankar/wire-preflight) | A hypothetical payment-purpose mismatch holds. |
-| Does cheaper actually mean better value? | [CurdCompare](https://github.com/ninadpatankar/curdcompare) | Two comparable fictional offers ranked; one held. |
+## Project case studies
 
 ### 01. CurdLatch — Who gets to act?
 
